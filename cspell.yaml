@@ -12,7 +12,6 @@ ignorePaths:
   - gradle
   - gradle.properties
   - gradlew
-  - indelvi
   - gradlew.bat
   - pnpm-lock.yaml
   # Copied from axiotypic/standards
@@ -33,9 +32,6 @@ words:
   - codehaus
   - foojay
   - frankbuckley
-  - gradlew
   - indelvi
-  - kotlinx
-  - ktlint
   - temurin
   - vararg

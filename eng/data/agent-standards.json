@@ -2,11 +2,17 @@
   "skillPrefix": "indelvi-",
   "tiers": {
     "shared": {
+      "guides": [
+        "docs/agents/kotlin.md"
+      ],
       "files": [
         ".editorconfig",
         ".github/ISSUE_TEMPLATE/",
         ".github/pull_request_template.md",
         ".markdownlint-base.yaml",
+        "build-logic/src/main/kotlin/CheckAndroidApi.kt",
+        "build-logic/src/main/kotlin/kotlin-library.gradle.kts",
+        "build-logic/src/main/kotlin/ktlint.gradle.kts",
         "cspell-words.yaml"
       ]
     }

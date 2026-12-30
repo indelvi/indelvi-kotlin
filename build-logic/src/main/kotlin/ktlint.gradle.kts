@@ -21,16 +21,17 @@ dependencies {
     ktlint(versionCatalogs.named("libs").findLibrary("ktlint-cli").get())
 }
 
-val kotlinFiles =
+// A folder can have an .editorconfig of its own, which changes the rules for the files in it.
+val filesToRead =
     fileTree(layout.projectDirectory) {
-        include("**/*.kt", "**/*.kts")
+        include("**/*.kt", "**/*.kts", "**/.editorconfig")
         exclude("**/build/**", "**/.gradle/**", "**/node_modules/**")
     }
 
 fun JavaExec.runKtlint(vararg options: String) {
     classpath(ktlintClasspath)
     mainClass = "com.pinterest.ktlint.Main"
-    inputs.files(kotlinFiles, ".editorconfig").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files(filesToRead).withPathSensitivity(PathSensitivity.RELATIVE)
     args(*options, "--relative", "**/*.kt", "**/*.kts", "!**/build/**", "!**/node_modules/**")
     // ktlint 1.8 calls sun.misc.Unsafe and java.lang internals.
     jvmArgs("--add-opens=java.base/java.lang=ALL-UNNAMED")

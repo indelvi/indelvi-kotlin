@@ -43,7 +43,7 @@ The parts are:
   library as the scope, such as `fix(observations): …`. Mark a breaking change with `!` and explain it in the body. If AI
   wrote any of a pull request, say so in its description.
 
-`docs/agents`, the skills and some files at the root are copies from
+`docs/agents`, the skills, the files in `build-logic/src` and some files at the root are copies from
 [axiotypic/standards](https://github.com/axiotypic/standards), which a check in CI protects. Change them there.
 
 ## Add a library

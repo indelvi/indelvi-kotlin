@@ -1,6 +1,6 @@
 # Agent instructions
 
-<!-- BEGIN axiotypic/standards agents:shared v0.1.0 -->
+<!-- BEGIN axiotypic/standards agents:shared v0.2.0 -->
 ## Shared conventions
 
 Edit this synced block at its [source](https://github.com/axiotypic/standards/tree/main/standards/shared).
@@ -37,6 +37,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. It has the commands and the rules
   give a missing or unknown value a meaning, such as the lowest rating.
 - **Dependencies:** a library has none at run time but kotlinx.serialization unless a maintainer agrees. Put every
   version in `gradle/libs.versions.toml`.
+- **Build:** read [docs/agents/kotlin.md](docs/agents/kotlin.md) before you change how the libraries build. The files in
+  `build-logic/src` are copies from axiotypic/standards.
 - **Gradle plugins:** commit IDs here have 64 characters. Do not add a plugin that reads the Git history, unless you
   have checked that it works. Many use JGit, which does not support them.
 - **Spelling:** use US English. Add a correct word to `cspell.yaml` rather than reword to avoid it.

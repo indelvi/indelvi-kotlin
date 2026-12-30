@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+pnpm-lock.yaml linguist-generated
+*.api linguist-generated
+# Compared byte for byte
+test-data/** -text

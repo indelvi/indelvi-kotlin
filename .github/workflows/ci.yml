@@ -91,6 +91,8 @@ jobs:
 
       - name: Start an emulator
         env:
+          # Otherwise avdmanager and the emulator use different folders here.
+          ANDROID_AVD_HOME: ${{ runner.temp }}/avd
           IMAGE: system-images;android-${{ matrix.api-level }};default;x86_64
         run: |
           # Lets this user run virtual machines, without which the emulator is too slow.
@@ -100,10 +102,11 @@ jobs:
           sudo udevadm trigger --name-match=kvm
           tools="$ANDROID_HOME/cmdline-tools/latest/bin"
           yes | "$tools/sdkmanager" --install emulator "$IMAGE" > /dev/null
+          mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$tools/avdmanager" create avd --name test --package "$IMAGE"
           "$ANDROID_HOME/emulator/emulator" -avd test -no-window -no-audio -no-boot-anim -no-snapshot \
             -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
-          timeout 300 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell \
+          timeout 180 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell \
             'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 2; done' ||
             { cat "$RUNNER_TEMP/emulator.log"; exit 1; }
 

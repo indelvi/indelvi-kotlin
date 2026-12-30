@@ -37,14 +37,22 @@ public enum class BehaviorFrequency(
     }
 }
 
-/** Reads and writes a rating as its code, and refuses a code that no rating has. */
+/** Reads and writes a rating as its code, and refuses anything else. The error never quotes the input. */
 public object BehaviorFrequencySerializer : KSerializer<BehaviorFrequency> {
     override val descriptor: SerialDescriptor =
         PrimitiveSerialDescriptor("com.indelvi.observations.BehaviorFrequency", PrimitiveKind.INT)
 
-    override fun deserialize(decoder: Decoder): BehaviorFrequency =
-        BehaviorFrequency.fromCode(decoder.decodeInt())
+    override fun deserialize(decoder: Decoder): BehaviorFrequency {
+        val code =
+            try {
+                decoder.decodeInt()
+            } catch (_: IllegalArgumentException) {
+                // That exception quotes the JSON around the rating, so it is not the cause of the one below.
+                null
+            }
+        return code?.let(BehaviorFrequency::fromCode)
             ?: throw SerializationException("Expected the code of a behavior frequency.")
+    }
 
     override fun serialize(
         encoder: Encoder,

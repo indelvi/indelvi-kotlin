@@ -1,0 +1,26 @@
+public final class com/indelvi/observations/BehaviorFrequency : java/lang/Enum {
+	public static final field ACHIEVED Lcom/indelvi/observations/BehaviorFrequency;
+	public static final field Companion Lcom/indelvi/observations/BehaviorFrequency$Companion;
+	public static final field DEVELOPING Lcom/indelvi/observations/BehaviorFrequency;
+	public static final field EMERGING Lcom/indelvi/observations/BehaviorFrequency;
+	public static final field NEVER Lcom/indelvi/observations/BehaviorFrequency;
+	public final fun getCode ()I
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/indelvi/observations/BehaviorFrequency;
+	public static fun values ()[Lcom/indelvi/observations/BehaviorFrequency;
+}
+
+public final class com/indelvi/observations/BehaviorFrequency$Companion {
+	public final fun fromCode (I)Lcom/indelvi/observations/BehaviorFrequency;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/indelvi/observations/BehaviorFrequencySerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lcom/indelvi/observations/BehaviorFrequencySerializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/indelvi/observations/BehaviorFrequency;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/indelvi/observations/BehaviorFrequency;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+

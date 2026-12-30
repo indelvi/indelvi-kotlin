@@ -1,0 +1,20 @@
+[versions]
+animalSniffer = "1.30.0"
+# Android 10, API level 29.
+androidSignature = "0.17.0"
+junit = "6.1.3"
+# Apps that use Hilt 2.61 cannot read libraries that Kotlin 2.5 compiled.
+kotlin = "2.4.21"
+kotlinxSerialization = "1.13.0"
+ktlint = "1.8.0"
+
+[libraries]
+android-signature = { module = "com.toasttab.android:gummy-bears-api-29", version.ref = "androidSignature" }
+animal-sniffer = { module = "org.codehaus.mojo:animal-sniffer", version.ref = "animalSniffer" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+kotlin-serialization-plugin = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
+kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinxSerialization" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+ktlint-cli = { module = "com.pinterest.ktlint:ktlint-cli", version.ref = "ktlint" }

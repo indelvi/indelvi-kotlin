@@ -12,8 +12,8 @@ Install a JDK, version 17 or later, and Git 2.30 or later, which can read commit
 ./gradlew build
 ```
 
-This does what CI does, except for the checks of Markdown and spelling. It downloads JDK 17 if you have another version.
-The parts are:
+This does what CI does, except for the checks of Markdown and spelling and the scan for security problems. It downloads
+JDK 17 if you have another version. The parts are:
 
 | Command | What it does |
 | --- | --- |

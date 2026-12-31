@@ -28,10 +28,19 @@ overrides:
       # The block copied from axiotypic/standards
       - /<!-- BEGIN [\s\S]*<!-- END /g
 words:
+  - androidtest
+  - avdmanager
   - axiotypic
+  - cmdline
   - codehaus
   - foojay
   - frankbuckley
+  - getprop
   - indelvi
+  - objectweb
+  - Remapper
+  - sdkmanager
+  - swiftshader
   - temurin
+  - udevadm
   - vararg

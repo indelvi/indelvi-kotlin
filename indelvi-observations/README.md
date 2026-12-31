@@ -17,3 +17,14 @@ BehaviorFrequency.EMERGING < BehaviorFrequency.DEVELOPING  // true
 
 The JSON of a rating is its code. kotlinx.serialization throws `SerializationException` for a code that no rating has. A
 rating that is missing or unknown is not the same as `NEVER`, so handle it as `null`.
+
+## Size in an app
+
+R8 needs no extra rules. The library adds more to an app that does not already use kotlinx.serialization. This is what it
+added to the download of a small app that R8 had shrunk:
+
+| What the app already used | Added |
+| --- | --- |
+| Nothing from kotlinx.serialization | 55 KB |
+| kotlinx.serialization, for JSON | 27 KB |
+| kotlinx.serialization, with a serializer of the app's own | 1 KB |

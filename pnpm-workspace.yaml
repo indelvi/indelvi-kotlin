@@ -3,3 +3,7 @@ minimumReleaseAge: 1440
 
 # Install scripts run only for the packages named here.
 allowBuilds: {}
+
+overrides:
+  # KaTeX before 0.18.2 has a known flaw. Remove this when the Markdown linter installs a later version on its own.
+  'micromark-extension-math@3.1.0>katex': 0.19.4

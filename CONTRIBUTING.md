@@ -64,6 +64,12 @@ It runs two checks:
 `docs/agents`, the skills, the files in `build-logic/src` and some files at the root are copies from
 [axiotypic/standards](https://github.com/axiotypic/standards), which a check in CI protects. Change them there.
 
+## Change the shared examples
+
+`test-data/indelvi-dotnet` holds files from the .NET libraries, and `source.json` names them and the commit. Both
+repositories test them. To change a case, change it there first. After it merges, copy the files from that commit, and
+write its ID in `source.json`.
+
 ## Add a library
 
 1. Copy `build.gradle.kts` from `indelvi-observations` to a folder with the name of the library, and change the

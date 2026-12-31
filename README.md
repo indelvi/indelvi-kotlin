@@ -4,7 +4,7 @@ Indelvi's open-source Kotlin libraries for Android. An app uses them to share da
 
 | Library | What it does |
 | --- | --- |
-| [`indelvi-observations`](indelvi-observations/README.md) | Types for the values that people record when they observe development |
+| [`indelvi-observations`](indelvi-observations/README.md) | Types for what people record when they observe development, and their JSON |
 
 The libraries have not reached version 1.0.0, so a new release can change an API. The
 [release notes](https://github.com/indelvi/indelvi-kotlin/releases) describe each breaking change.

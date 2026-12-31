@@ -1,4 +1,12 @@
-public final class com/indelvi/observations/BehaviorFrequency : java/lang/Enum {
+public final class com/indelvi/observations/Amount : com/indelvi/observations/ObservationValue {
+	public fun <init> (Ljava/math/BigDecimal;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/math/BigDecimal;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/indelvi/observations/BehaviorFrequency : java/lang/Enum, com/indelvi/observations/ObservationValue {
 	public static final field ACHIEVED Lcom/indelvi/observations/BehaviorFrequency;
 	public static final field Companion Lcom/indelvi/observations/BehaviorFrequency$Companion;
 	public static final field DEVELOPING Lcom/indelvi/observations/BehaviorFrequency;
@@ -21,6 +29,261 @@ public final class com/indelvi/observations/BehaviorFrequencySerializer : kotlin
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
 	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
 	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/indelvi/observations/BehaviorFrequency;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/indelvi/observations/Binary : com/indelvi/observations/ObservationValue {
+	public static final synthetic fun box-impl (Z)Lcom/indelvi/observations/Binary;
+	public static fun constructor-impl (Z)Z
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (ZLjava/lang/Object;)Z
+	public static final fun equals-impl0 (ZZ)Z
+	public final fun getValue ()Z
+	public fun hashCode ()I
+	public static fun hashCode-impl (Z)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Z)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Z
+}
+
+public final class com/indelvi/observations/Completeness : java/lang/Enum, com/indelvi/observations/ObservationValue {
+	public static final field COMPLETE Lcom/indelvi/observations/Completeness;
+	public static final field Companion Lcom/indelvi/observations/Completeness$Companion;
+	public static final field DEVELOPING Lcom/indelvi/observations/Completeness;
+	public static final field PARTIAL Lcom/indelvi/observations/Completeness;
+	public final fun getCode ()I
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/indelvi/observations/Completeness;
+	public static fun values ()[Lcom/indelvi/observations/Completeness;
+}
+
+public final class com/indelvi/observations/Completeness$Companion {
+	public final fun fromCode (I)Lcom/indelvi/observations/Completeness;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/indelvi/observations/CompletenessSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lcom/indelvi/observations/CompletenessSerializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/indelvi/observations/Completeness;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/indelvi/observations/Completeness;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/indelvi/observations/Count : com/indelvi/observations/ObservationValue {
+	public static final synthetic fun box-impl (J)Lcom/indelvi/observations/Count;
+	public static fun constructor-impl (J)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()J
+}
+
+public final class com/indelvi/observations/Measure {
+	public static final field Companion Lcom/indelvi/observations/Measure$Companion;
+	public synthetic fun <init> (JLcom/indelvi/observations/MeasureType;Ljava/lang/String;Lcom/indelvi/observations/MeasurementLevel;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JLcom/indelvi/observations/MeasureType;Ljava/lang/String;Lcom/indelvi/observations/MeasurementLevel;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-ISv_eHI ()J
+	public final fun component2 ()Lcom/indelvi/observations/MeasureType;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lcom/indelvi/observations/MeasurementLevel;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7-pVg5ArA ()I
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Z
+	public final fun copy-D7r7M-A (JLcom/indelvi/observations/MeasureType;Ljava/lang/String;Lcom/indelvi/observations/MeasurementLevel;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Z)Lcom/indelvi/observations/Measure;
+	public static synthetic fun copy-D7r7M-A$default (Lcom/indelvi/observations/Measure;JLcom/indelvi/observations/MeasureType;Ljava/lang/String;Lcom/indelvi/observations/MeasurementLevel;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ZILjava/lang/Object;)Lcom/indelvi/observations/Measure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId-ISv_eHI ()J
+	public final fun getLevel ()Lcom/indelvi/observations/MeasurementLevel;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getSequence-pVg5ArA ()I
+	public final fun getStatement ()Ljava/lang/String;
+	public final fun getType ()Lcom/indelvi/observations/MeasureType;
+	public final fun getUnit ()Ljava/lang/String;
+	public final fun getUri ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isExtensive ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/indelvi/observations/Measure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/indelvi/observations/MeasureId {
+	public static final synthetic fun box-impl (J)Lcom/indelvi/observations/MeasureId;
+	public static fun constructor-impl (J)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()J
+}
+
+public final class com/indelvi/observations/MeasureIdSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lcom/indelvi/observations/MeasureIdSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun deserialize-N707B-4 (Lkotlinx/serialization/encoding/Decoder;)J
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun serialize-OVn2LUc (Lkotlinx/serialization/encoding/Encoder;J)V
+}
+
+public final class com/indelvi/observations/MeasureSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lcom/indelvi/observations/MeasureSerializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/indelvi/observations/Measure;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/indelvi/observations/Measure;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/indelvi/observations/MeasureType : java/lang/Enum {
+	public static final field AMOUNT Lcom/indelvi/observations/MeasureType;
+	public static final field BEHAVIOR_FREQUENCY Lcom/indelvi/observations/MeasureType;
+	public static final field BINARY Lcom/indelvi/observations/MeasureType;
+	public static final field COMPLETENESS Lcom/indelvi/observations/MeasureType;
+	public static final field COUNT Lcom/indelvi/observations/MeasureType;
+	public static final field Companion Lcom/indelvi/observations/MeasureType$Companion;
+	public static final field SPEECH_CLARITY Lcom/indelvi/observations/MeasureType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/indelvi/observations/MeasureType;
+	public static fun values ()[Lcom/indelvi/observations/MeasureType;
+}
+
+public final class com/indelvi/observations/MeasureType$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/indelvi/observations/MeasureTypeSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lcom/indelvi/observations/MeasureTypeSerializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/indelvi/observations/MeasureType;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/indelvi/observations/MeasureType;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/indelvi/observations/MeasurementLevel : java/lang/Enum {
+	public static final field ABSOLUTE Lcom/indelvi/observations/MeasurementLevel;
+	public static final field Companion Lcom/indelvi/observations/MeasurementLevel$Companion;
+	public static final field INTERVAL Lcom/indelvi/observations/MeasurementLevel;
+	public static final field NOMINAL Lcom/indelvi/observations/MeasurementLevel;
+	public static final field ORDINAL Lcom/indelvi/observations/MeasurementLevel;
+	public static final field RATIO Lcom/indelvi/observations/MeasurementLevel;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/indelvi/observations/MeasurementLevel;
+	public static fun values ()[Lcom/indelvi/observations/MeasurementLevel;
+}
+
+public final class com/indelvi/observations/MeasurementLevel$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/indelvi/observations/MeasurementLevelSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lcom/indelvi/observations/MeasurementLevelSerializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/indelvi/observations/MeasurementLevel;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/indelvi/observations/MeasurementLevel;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public final class com/indelvi/observations/Observation {
+	public static final field Companion Lcom/indelvi/observations/Observation$Companion;
+	public synthetic fun <init> (JJLcom/indelvi/observations/ObservationValue;Ljava/time/Instant;Ljava/time/Instant;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JJLcom/indelvi/observations/ObservationValue;Ljava/time/Instant;Ljava/time/Instant;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId-Y0Z5CtI ()J
+	public final fun getMeasureId-ISv_eHI ()J
+	public final fun getRecorded ()Ljava/time/Instant;
+	public final fun getTime ()Ljava/time/Instant;
+	public final fun getValue ()Lcom/indelvi/observations/ObservationValue;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/indelvi/observations/Observation$Companion {
+	public final fun create (Lcom/indelvi/observations/Measure;Lcom/indelvi/observations/ObservationValue;Ljava/time/Instant;Ljava/time/Instant;)Lcom/indelvi/observations/Observation;
+	public static synthetic fun create$default (Lcom/indelvi/observations/Observation$Companion;Lcom/indelvi/observations/Measure;Lcom/indelvi/observations/ObservationValue;Ljava/time/Instant;Ljava/time/Instant;ILjava/lang/Object;)Lcom/indelvi/observations/Observation;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/indelvi/observations/ObservationId {
+	public static final field Companion Lcom/indelvi/observations/ObservationId$Companion;
+	public static final synthetic fun box-impl (J)Lcom/indelvi/observations/ObservationId;
+	public static fun constructor-impl (J)J
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (JLjava/lang/Object;)Z
+	public static final fun equals-impl0 (JJ)Z
+	public final fun getValue ()J
+	public fun hashCode ()I
+	public static fun hashCode-impl (J)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (J)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()J
+}
+
+public final class com/indelvi/observations/ObservationId$Companion {
+	public final fun random-Y0Z5CtI ()J
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/indelvi/observations/ObservationIdSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lcom/indelvi/observations/ObservationIdSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun deserialize-2yUGccw (Lkotlinx/serialization/encoding/Decoder;)J
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun serialize-lOZLo_I (Lkotlinx/serialization/encoding/Encoder;J)V
+}
+
+public final class com/indelvi/observations/ObservationSerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lcom/indelvi/observations/ObservationSerializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/indelvi/observations/Observation;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/indelvi/observations/Observation;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+}
+
+public abstract interface class com/indelvi/observations/ObservationValue {
+}
+
+public final class com/indelvi/observations/SpeechClarity : java/lang/Enum, com/indelvi/observations/ObservationValue {
+	public static final field CLEAR Lcom/indelvi/observations/SpeechClarity;
+	public static final field Companion Lcom/indelvi/observations/SpeechClarity$Companion;
+	public static final field DEVELOPING Lcom/indelvi/observations/SpeechClarity;
+	public static final field UNCLEAR Lcom/indelvi/observations/SpeechClarity;
+	public final fun getCode ()I
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/indelvi/observations/SpeechClarity;
+	public static fun values ()[Lcom/indelvi/observations/SpeechClarity;
+}
+
+public final class com/indelvi/observations/SpeechClarity$Companion {
+	public final fun fromCode (I)Lcom/indelvi/observations/SpeechClarity;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/indelvi/observations/SpeechClaritySerializer : kotlinx/serialization/KSerializer {
+	public static final field INSTANCE Lcom/indelvi/observations/SpeechClaritySerializer;
+	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/indelvi/observations/SpeechClarity;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/indelvi/observations/SpeechClarity;)V
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
 }
 

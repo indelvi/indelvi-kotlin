@@ -1,0 +1,49 @@
+version: 2
+
+registries:
+  # Dependabot looks only where the root build does, but the Android plugin that android-test uses is in this one.
+  google:
+    type: maven-repository
+    url: https://maven.google.com
+
+updates:
+  # The version catalog and the wrapper in the root folder are for build-logic and android-test too.
+  - package-ecosystem: gradle
+    directory: /
+    registries: [google]
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: build
+    groups:
+      gradle:
+        patterns: ['*']
+    ignore:
+      # gradle/libs.versions.toml says why the libraries stay on Kotlin 2.4.
+      - dependency-name: 'org.jetbrains.kotlin:*'
+        versions: ['[2.5,)']
+      - dependency-name: 'org.jetbrains.kotlin.*'
+        versions: ['[2.5,)']
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: build
+    groups:
+      npm:
+        patterns: ['*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ['*']
+    ignore:
+      # A release of the standards also changes the files copied from it, so the pin and the copies move together.
+      - dependency-name: 'axiotypic/standards*'

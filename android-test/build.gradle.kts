@@ -164,10 +164,10 @@ abstract class TestOnAndroid : DefaultTask() {
         testData.filter { it.exists() }.forEach { adb("push", it.path, "$folder/") }
         adb("push", debugApk.apk(), "$folder/tests.apk")
         val command = "CLASSPATH=../tests.apk app_process . $app.LibraryTestsKt"
-        logger.lifecycle(
-            "Android $android\n" + adb("shell", "cd $folder/tests && $command ${tests.get().joinToString(" ")}"),
-        )
+        val results = adb("shell", "cd $folder/tests && $command ${tests.get().joinToString(" ")}")
         adb("shell", "rm -rf $folder")
+        logger.lifecycle("Android $android\n$results")
+        if ("All tests passed." !in results) throw GradleException("The tests failed on Android $android.")
 
         adb("install", "-r", releaseApk.apk())
         val result = adb("shell", "am", "instrument", "-w", "$app/.AppTest")

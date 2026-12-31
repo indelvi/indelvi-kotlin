@@ -5,23 +5,23 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestFactory
 import java.lang.reflect.InvocationTargetException
 import java.lang.reflect.Method
-import kotlin.system.exitProcess
 
 /**
  * Runs the tests in the classes that [names] lists. The launcher of JUnit 6 needs Java modules, which Android does not
  * have, so this runs the two kinds of test that the libraries use, and refuses a class with anything else from JUnit.
  */
 fun main(names: Array<String>) {
-    val failures =
+    val passed =
         try {
             check(names.isNotEmpty()) { "There are no tests." }
-            names.sumOf { runTests(Class.forName(it)) }
+            names.sumOf { runTests(Class.forName(it)) } == 0
         } catch (problem: Throwable) {
             // Android stops a program that throws, and does not say why.
             problem.printStackTrace()
-            1
+            false
         }
-    exitProcess(if (failures == 0) 0 else 1)
+    // The build reads this line. An exit code would need a call to exit, which can crash Android 10 while it compiles.
+    println(if (passed) "All tests passed." else "The tests failed.")
 }
 
 private fun runTests(type: Class<*>): Int {

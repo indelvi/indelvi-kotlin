@@ -148,6 +148,39 @@ class SharedCasesTest {
         }
     }
 
+    @Test
+    fun `only a type that is unknown or missing gives nothing in IfKnown`() {
+        checkIfKnown(observations, "d", IfKnownSerializer(Observation.serializer()))
+        checkIfKnown(measures, "type", IfKnownSerializer(Measure.serializer()))
+    }
+
+    private fun checkIfKnown(
+        cases: List<JsonObject>,
+        type: String,
+        serializer: KSerializer<out IfKnown<*>>,
+    ) {
+        val codes = MeasureType.entries.map { "${it.code}" }
+        val number = Regex("""\{"$type":([0-9]+),.*""")
+        for (case in cases) {
+            val result = runCatching { Json.decodeFromString(serializer, case.text("json")) }
+            val code = number.matchEntire(case.text("json"))?.groupValues?.get(1)
+            when {
+                case.text("name") == "an unknown type" || case.reads?.text("type") in missingTypes -> {
+                    assertEquals(IfKnown(null), result.getOrThrow(), case.text("name"))
+                }
+
+                case.reads != null -> {
+                    assertTrue(result.getOrThrow().value != null, case.text("name"))
+                }
+
+                // Nothing can check the rest of an item of a type that is missing.
+                code == null || code in codes -> {
+                    assertTrue(result.exceptionOrNull() is SerializationException, case.text("name"))
+                }
+            }
+        }
+    }
+
     private fun checkRefuses(
         json: String,
         serializer: KSerializer<*>,

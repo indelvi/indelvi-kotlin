@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.Instrumentation
 import android.os.Bundle
 import com.indelvi.observations.BehaviorFrequency
+import com.indelvi.observations.IfKnown
 import com.indelvi.observations.Measure
 import com.indelvi.observations.Observation
 import com.indelvi.observations.SpeechClarity
@@ -40,6 +41,10 @@ class AppTest : Instrumentation() {
         check(missing.waves == null)
         val unknown = runCatching { Json.decodeFromString<Visit>(json.replace(":90}", ":91}")) }
         check(unknown.exceptionOrNull()?.message == "\"v\": expected the code of a speech clarity.")
+
+        val list = """[{"d":102},${Json.encodeToString(visit.observations.single())}]"""
+        val received = Json.decodeFromString<List<IfKnown<Observation>>>(list)
+        check(received.map { it.value } == listOf(null) + visit.observations)
     }
 }
 

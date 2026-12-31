@@ -102,7 +102,7 @@ private val observations =
     )
 
 private fun readObservation(json: JsonObject): Observation {
-    val type = measureTypes.read(json, "d")
+    val type = json.readType("d")
     return Observation(
         id = observationIds.read(json, "i"),
         measureId = measureIds.read(json, "m"),

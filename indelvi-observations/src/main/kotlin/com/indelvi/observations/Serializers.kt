@@ -94,6 +94,8 @@ internal class ObjectSerializer<T>(
         }
         return try {
             read(JsonObject(found.toMap()))
+        } catch (e: SerializationException) {
+            throw e
         } catch (e: IllegalArgumentException) {
             throw SerializationException(e.message)
         }

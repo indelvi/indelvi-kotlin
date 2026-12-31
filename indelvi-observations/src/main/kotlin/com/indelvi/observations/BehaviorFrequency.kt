@@ -2,12 +2,6 @@ package com.indelvi.observations
 
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.SerializationException
-import kotlinx.serialization.descriptors.PrimitiveKind
-import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
-import kotlinx.serialization.descriptors.SerialDescriptor
-import kotlinx.serialization.encoding.Decoder
-import kotlinx.serialization.encoding.Encoder
 
 /**
  * How often a person shows a behavior, from the lowest rating to the highest.
@@ -17,7 +11,7 @@ import kotlinx.serialization.encoding.Encoder
 @Serializable(with = BehaviorFrequencySerializer::class)
 public enum class BehaviorFrequency(
     public val code: Int,
-) {
+) : ObservationValue {
     /** The behavior is not observed. */
     NEVER(0),
 
@@ -37,27 +31,13 @@ public enum class BehaviorFrequency(
     }
 }
 
-/** Reads and writes a rating as its code, and refuses anything else. The error never quotes the input. */
-public object BehaviorFrequencySerializer : KSerializer<BehaviorFrequency> {
-    override val descriptor: SerialDescriptor =
-        PrimitiveSerialDescriptor("com.indelvi.observations.BehaviorFrequency", PrimitiveKind.INT)
+/** Reads and writes a [BehaviorFrequency] as its code. */
+public object BehaviorFrequencySerializer : KSerializer<BehaviorFrequency> by behaviorFrequencyCodes
 
-    override fun deserialize(decoder: Decoder): BehaviorFrequency {
-        val code =
-            try {
-                decoder.decodeInt()
-            } catch (_: IllegalArgumentException) {
-                // That exception quotes the JSON around the rating, so it is not the cause of the one below.
-                null
-            }
-        return code?.let(BehaviorFrequency::fromCode)
-            ?: throw SerializationException("Expected the code of a behavior frequency.")
-    }
-
-    override fun serialize(
-        encoder: Encoder,
-        value: BehaviorFrequency,
-    ) {
-        encoder.encodeInt(value.code)
-    }
-}
+internal val behaviorFrequencyCodes =
+    NumberSerializer(
+        "BehaviorFrequency",
+        "the code of a behavior frequency",
+        { number -> BehaviorFrequency.entries.firstOrNull { it.code.toLong() == number } },
+        { it.code.toLong() },
+    )

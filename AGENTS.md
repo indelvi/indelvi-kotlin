@@ -34,7 +34,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. It has the commands and the rules
 - **Android:** the libraries are plain Kotlin and use no Android class. The build checks that the oldest supported
   version of Android has each part of the Java library that they use.
 - **Same behavior as the services:** a type here has the same values and the same JSON as Indelvi's services. Never
-  give a missing or unknown value a meaning, such as the lowest rating.
+  give a missing or unknown value a meaning, such as the lowest rating. Test them with the examples from .NET, in
+  `test-data/`. Do not edit those files here.
 - **Dependencies:** a library has none at run time but kotlinx.serialization unless a maintainer agrees. Put every
   version in `gradle/libs.versions.toml`.
 - **Build:** read [docs/agents/kotlin.md](docs/agents/kotlin.md) before you change how the libraries build. The files in

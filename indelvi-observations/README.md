@@ -18,8 +18,15 @@ A measure has a type, which says what its observations can hold:
 | `COUNT` | `Count(3)`, for a number of things |
 | `AMOUNT` | `Amount("1.5".toBigDecimal())`, for a number of units |
 
-Measures about one word, sentence, speech sound or checklist item have types of their own. The library does not have
-those yet, so [read a list](#read-a-list) in a way that allows for them.
+The first four also have types for a measure that is about many items, such as every word on a list. Each observation
+then has a parameter, which says which item it is about:
+
+| End of the `MeasureType` | Parameter of an observation |
+| --- | --- |
+| `_WORD`, such as `SPEECH_CLARITY_WORD` | `WordId` |
+| `_SENTENCE` | `SentenceId` |
+| `_CHECKLIST_ITEM` | `ChecklistItemId` |
+| `_SPEECH_SOUND` | [`SpeechSound`](#speech-sounds) |
 
 ## Record an observation
 
@@ -48,8 +55,8 @@ Json.encodeToString(observation)
 // {"d":3001,"i":5120925302513791,"t":1767259815250,"m":100000003001,"v":50}
 ```
 
-`create` throws `IllegalArgumentException` if the measure takes another type of value. It gives the observation a random
-ID. Keep the ID if you send the observation again.
+`create` throws `IllegalArgumentException` if the measure takes another type of value or parameter. It gives the
+observation a random ID. Keep the ID if you send the observation again.
 
 For something that happened earlier, give the time. The observation then also has the time of recording. Each time is a
 `java.time.Instant`:
@@ -57,6 +64,42 @@ For something that happened earlier, give the time. The observation then also ha
 ```kotlin
 Observation.create(measure, SpeechClarity.CLEAR, time = Instant.parse("2025-12-24T10:00:00Z"))
 ```
+
+For a measure about many items, give the item too. Use the ID that a service sends, because the library cannot make one
+from a word:
+
+```kotlin
+Observation.create(wordMeasure, SpeechClarity.CLEAR, WordId(819665079228))
+```
+
+A word and a sentence can have the same number. If you store the number, also store what it identifies.
+
+## Speech sounds
+
+A `SpeechSound` is one to eight symbols of the International Phonetic Alphabet. `fromText` returns `null` for any other
+text:
+
+```kotlin
+val sound = SpeechSound.fromText("t͡ʃ")
+val observation = sound?.let { Observation.create(soundMeasure, Binary(true), it) }
+```
+
+Many symbols look like another character, and `fromText` does not guess which symbol that stands for:
+
+| Not a symbol | The symbol |
+| --- | --- |
+| `g`, U+0067 | `ɡ`, U+0261 |
+| `:`, U+003A | `ː`, U+02D0 |
+| `'`, U+0027 | `ʼ`, U+02BC |
+| `ʧ`, U+02A7 | `t͡ʃ`, three symbols |
+
+It splits a letter from its accent if that gives symbols. So the `text` of a sound can differ from the text that you
+gave.
+
+**Include the notice.** The list of symbols is adapted from *The Unicode Cookbook for Linguists*, under CC BY 4.0. If
+you share an app that uses this library, include the
+[notice](src/main/resources/META-INF/com.indelvi/indelvi-observations/THIRD-PARTY-NOTICES.txt) with its other notices.
+The library's JAR file has a copy.
 
 ## Show an observation
 
@@ -87,7 +130,8 @@ The JSON of a measure or an observation is the same as in Indelvi's services. Ou
 | Type | JSON |
 | --- | --- |
 | `BehaviorFrequency`, `SpeechClarity`, `Completeness` | The code of the rating, such as `50` |
-| `MeasureId`, `ObservationId` | The number |
+| `MeasureId`, `ObservationId`, `WordId`, `SentenceId`, `ChecklistItemId` | The number |
+| `SpeechSound` | The text |
 | `MeasureType`, `MeasurementLevel` | The name in lowercase, such as `"behavior_frequency"` |
 
 **Unknown values.** Reading throws `SerializationException` for a value that the library does not know. To look up the
@@ -140,6 +184,6 @@ it added to the download of a small app that R8 had shrunk:
 
 | What the app already used | Added |
 | --- | --- |
-| Nothing from kotlinx.serialization | 81 KB |
-| kotlinx.serialization, for JSON | 55 KB |
-| kotlinx.serialization, with a serializer of the app's own | 28 KB |
+| Nothing from kotlinx.serialization | 85 KB |
+| kotlinx.serialization, for JSON | 58 KB |
+| kotlinx.serialization, with a serializer of the app's own | 32 KB |

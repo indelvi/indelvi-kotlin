@@ -40,7 +40,7 @@ public data class Measure(
     init {
         require(!name.isBlankInDotNet()) { "The name of a measure cannot be blank." }
         require(!statement.isBlankInDotNet()) { "The statement of a measure cannot be blank." }
-        require(level <= type.strongestLevel) { "The level of a measure cannot say more than its values do." }
+        require(level <= type.valueType.strongestLevel) { "The level of a measure cannot say more than its values do." }
         if (unit != null) {
             require(level == MeasurementLevel.INTERVAL || level == MeasurementLevel.RATIO) {
                 "A measure at this level cannot have a unit."
@@ -59,7 +59,8 @@ public object MeasureSerializer : KSerializer<Measure> by measures
 private val measures =
     ObjectSerializer(
         "Measure",
-        listOf("type", "id", "uri", "level", "name", "statement", "sequence", "unit", "extensive"),
+        "type",
+        { listOf("id", "uri", "level", "name", "statement", "sequence", "unit", "extensive") },
         ::readMeasure,
         ::writeMeasure,
     )
@@ -81,19 +82,21 @@ private val retiredLevels =
 
 private val levels = MeasurementLevel.entries.associateBy { it.name.lowercase() } + retiredLevels
 
-private fun readMeasure(json: JsonObject) =
-    Measure(
-        type = json.readType("type"),
-        id = measureIds.read(json, "id"),
-        uri = readText(json, "uri"),
-        level = json.read("level", "the name of a measurement level") { levels[it.text()] },
-        name = readText(json, "name"),
-        statement = readText(json, "statement"),
-        // Unlike the unit, .NET refuses `null` for these two.
-        sequence = if ("sequence" in json) readSequence(json) else 0u,
-        unit = json.readOrNull("unit", "text") { it.text() },
-        isExtensive = "extensive" in json && json.read("extensive", "true or false") { it.trueOrFalse() },
-    )
+private fun readMeasure(
+    type: MeasureType,
+    json: JsonObject,
+) = Measure(
+    type = type,
+    id = measureIds.read(json, "id"),
+    uri = readText(json, "uri"),
+    level = json.read("level", "the name of a measurement level") { levels[it.text()] },
+    name = readText(json, "name"),
+    statement = readText(json, "statement"),
+    // Unlike the unit, .NET refuses `null` for these two.
+    sequence = if ("sequence" in json) readSequence(json) else 0u,
+    unit = json.readOrNull("unit", "text") { it.text() },
+    isExtensive = "extensive" in json && json.read("extensive", "true or false") { it.trueOrFalse() },
+)
 
 private fun readText(
     json: JsonObject,

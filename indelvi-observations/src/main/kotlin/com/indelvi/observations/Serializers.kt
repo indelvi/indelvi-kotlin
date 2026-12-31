@@ -49,33 +49,45 @@ internal class NumberSerializer<T : Any>(
     ): T = json.read(property, expected) { it.wholeNumber()?.let(fromNumber) }
 }
 
-/** Reads and writes a constant as its name in lowercase. */
-internal class NameSerializer<T : Enum<T>>(
+/** Reads and writes a value as text. */
+internal class TextSerializer<T : Any>(
     name: String,
     private val expected: String,
-    private val entries: List<T>,
+    private val fromText: (String) -> T?,
+    private val toText: (T) -> String,
 ) : KSerializer<T> {
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("$PACKAGE.$name", PrimitiveKind.STRING)
 
     override fun deserialize(decoder: Decoder): T {
-        val name = decoder.decodeOrNull { decodeString() }
-        return entries.firstOrNull { it.name.lowercase() == name }
-            ?: throw SerializationException("Expected $expected.")
+        val text = decoder.decodeOrNull { decodeString() }
+        return text?.let(fromText) ?: throw SerializationException("Expected $expected.")
     }
 
     override fun serialize(
         encoder: Encoder,
         value: T,
     ) {
-        encoder.encodeString(value.name.lowercase())
+        encoder.encodeString(toText(value))
     }
+
+    /** Reads a property of an observation. Unlike [deserialize], it refuses a number even if the JSON is lenient. */
+    fun read(
+        json: JsonObject,
+        property: String,
+    ): T = json.read(property, expected) { it.text()?.let(fromText) }
 }
 
-/** Reads and writes a JSON object with [properties], of which the first is its type. It ignores other properties. */
+/**
+ * Reads and writes a JSON object.
+ *
+ * @param type The name of the first property, which has the number of the type.
+ * @param properties The names of the other properties of an object of a type. It ignores any others.
+ */
 internal class ObjectSerializer<T>(
     name: String,
-    private val properties: List<String>,
-    private val read: (JsonObject) -> T,
+    private val type: String,
+    private val properties: (MeasureType) -> List<String>,
+    private val read: (MeasureType, JsonObject) -> T,
     private val write: (T) -> JsonObject,
 ) : KSerializer<T> {
     override val descriptor: SerialDescriptor = SerialDescriptor("$PACKAGE.$name", MAP)
@@ -85,15 +97,15 @@ internal class ObjectSerializer<T>(
         val found =
             decoder.decodeOrNull { decodeProperties() } ?: throw SerializationException("Expected a JSON object.")
         // .NET refuses both of these. `JsonObject` would hide them.
-        val type = properties.first()
         if (found.firstOrNull()?.first != type) {
             throw SerializationException("\"$type\" must be the first property.")
         }
-        for (name in properties) {
-            if (found.count { it.first == name } > 1) throw SerializationException("\"$name\" occurs twice.")
-        }
+        found.requireOne(type)
+        val json = JsonObject(found.toMap())
+        val measureType = json.readType(type)
+        properties(measureType).forEach { found.requireOne(it) }
         return try {
-            read(JsonObject(found.toMap()))
+            read(measureType, json)
         } catch (e: SerializationException) {
             throw e
         } catch (e: IllegalArgumentException) {
@@ -121,6 +133,10 @@ internal class ObjectSerializer<T>(
                 }
             }
         }
+
+    private fun List<Pair<String, JsonElement>>.requireOne(name: String) {
+        if (count { it.first == name } > 1) throw SerializationException("\"$name\" occurs twice.")
+    }
 
     private companion object {
         val MAP = MapSerializer(String.serializer(), JsonElement.serializer()).descriptor

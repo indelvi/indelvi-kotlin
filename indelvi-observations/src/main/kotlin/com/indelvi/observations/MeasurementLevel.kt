@@ -26,8 +26,9 @@ public enum class MeasurementLevel {
 public object MeasurementLevelSerializer : KSerializer<MeasurementLevel> by measurementLevels
 
 internal val measurementLevels =
-    NameSerializer(
+    TextSerializer(
         "MeasurementLevel",
         "the name of a measurement level",
-        MeasurementLevel.entries,
+        { text -> MeasurementLevel.entries.firstOrNull { it.name.lowercase() == text } },
+        { it.name.lowercase() },
     )

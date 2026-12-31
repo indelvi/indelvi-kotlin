@@ -27,19 +27,15 @@ class SharedCasesTest {
     private val observations = read("observations.json")
     private val measures = read("measures.json")
 
-    /** These are about an item such as a word. The library does not have them yet. */
-    private val missingTypes =
-        listOf("Binary", "BehaviorFrequency", "SpeechClarity", "Completeness")
-            .flatMap { value -> listOf("SpeechSound", "Word", "Sentence", "ChecklistItem").map { "$value$it" } }
-            .toSet()
-
     private fun read(file: String): List<JsonObject> {
-        val json = Json.parseToJsonElement(File("../test-data/indelvi-dotnet/$file").readText())
+        val json = Json.parseToJsonElement(file(file))
         return json.jsonObject
             .getValue("cases")
             .jsonArray
             .map { it.jsonObject }
     }
+
+    private fun file(name: String) = File("../test-data/indelvi-dotnet/$name").readText()
 
     private fun JsonObject.text(property: String) = getValue(property).jsonPrimitive.content
 
@@ -50,26 +46,24 @@ class SharedCasesTest {
         get() = name.split('_').joinToString("") { word -> word.lowercase().replaceFirstChar { it.uppercase() } }
 
     @Test
-    fun `the library has every type but the missing ones`() {
-        val types = MeasureType.entries.map { it.dotNetName } + missingTypes
+    fun `the library has every type`() {
         for (cases in listOf(observations, measures)) {
-            assertEquals(types.toSet(), cases.mapNotNull { it.reads?.text("type") }.toSet())
-        }
-        val codes = observations.filter { it.reads != null }.associate { it.reads!!.text("type") to it.text("json") }
-        for (type in MeasureType.entries) {
-            val json = Json.parseToJsonElement(codes.getValue(type.dotNetName)).jsonObject
-            assertEquals(type.code.toString(), json.text("d"))
+            assertEquals(
+                MeasureType.entries.map { it.dotNetName }.toSet(),
+                cases.mapNotNull { it.reads?.text("type") }.toSet(),
+            )
         }
     }
 
     @TestFactory
     fun observations() =
         cases(observations, Observation.serializer()) { expected, observation ->
-            assertEquals(expected.text("type"), observation.value.type.dotNetName)
+            assertEquals(expected.text("type"), observation.type.dotNetName)
             assertEquals(expected.text("id"), observation.id.toString())
             assertEquals(Instant.parse(expected.text("time")), observation.time)
             assertEquals(expected["recorded"]?.let { Instant.parse(it.jsonPrimitive.content) }, observation.recorded)
             assertEquals(expected.text("measure"), observation.measureId.toString())
+            assertEquals(expected["parameter"]?.jsonPrimitive?.content, observation.parameter?.toString())
             val value = expected.getValue("value").jsonPrimitive
             when (val actual = observation.value) {
                 is Binary -> assertEquals(value.boolean, actual.value)
@@ -104,7 +98,7 @@ class SharedCasesTest {
             val json = case.text("json")
             val reads = case.reads
             dynamicTest(case.text("name")) {
-                if (reads == null || reads.text("type") in missingTypes) {
+                if (reads == null) {
                     checkRefuses(json, serializer)
                 } else {
                     val value = Json.decodeFromString(serializer, json)
@@ -122,61 +116,51 @@ class SharedCasesTest {
             }
         }
 
-    /**
-     * Many cases that a reader must refuse are about a word, but have a problem that is not in the word. The library
-     * would refuse all of those for their type, so this gives them a type that it has.
-     */
     @TestFactory
-    fun `refused observations without their word`(): List<DynamicTest> {
-        val cases =
-            observations.filter {
-                it.reads == null && "\"d\":112" in it.text("json") && "word" !in it.text("name").lowercase()
-            }
-        assertTrue(cases.size > 20)
-        return cases.map { case ->
+    fun speechSounds() =
+        read("speech-sound-readings.json").map { case ->
             dynamicTest(case.text("name")) {
-                val json = case.text("json").replace("\"d\":112", "\"d\":101").replace("\"p\":819665079228,", "")
-                val hadRepeatedWord = case.text("name") == "the parameter twice"
-                if (hadRepeatedWord) {
-                    Json.decodeFromString<Observation>(
-                        json,
-                    )
+                val sound = SpeechSound.fromText(case.text("text"))
+                assertEquals(case["sound"]?.jsonPrimitive?.content, sound?.text)
+                val json = Json.encodeToString(case.text("text"))
+                if (sound == null) {
+                    checkRefuses(json, SpeechSound.serializer())
                 } else {
-                    checkRefuses(json, Observation.serializer())
+                    assertEquals(sound, Json.decodeFromString<SpeechSound>(json))
+                    assertEquals("\"$sound\"", Json.encodeToString(sound))
+                    assertEquals(sound, SpeechSound.fromText(sound.text))
                 }
             }
         }
+
+    @Test
+    fun `has the same symbols and sounds`() {
+        val list = Json.parseToJsonElement(file("speech-sounds.json")).jsonObject
+        val expected = list.getValue("symbols").jsonArray.map { it.jsonObject.text("symbol") }
+
+        val symbols = (Char.MIN_VALUE..Char.MAX_VALUE).map { "$it" }.filter { SpeechSound.fromText(it)?.text == it }
+
+        assertEquals(expected.sorted(), symbols)
+        val sounds = list.getValue("sounds").jsonArray.map { it.jsonObject.text("sound") }
+        assertEquals(sounds, sounds.map { SpeechSound.fromText(it)?.text })
     }
 
     @Test
-    fun `only a type that is unknown or missing gives nothing in IfKnown`() {
-        checkIfKnown(observations, "d", IfKnownSerializer(Observation.serializer()))
-        checkIfKnown(measures, "type", IfKnownSerializer(Measure.serializer()))
+    fun `only an unknown type gives nothing in IfKnown`() {
+        checkIfKnown(observations, IfKnownSerializer(Observation.serializer()))
+        checkIfKnown(measures, IfKnownSerializer(Measure.serializer()))
     }
 
     private fun checkIfKnown(
         cases: List<JsonObject>,
-        type: String,
         serializer: KSerializer<out IfKnown<*>>,
     ) {
-        val codes = MeasureType.entries.map { "${it.code}" }
-        val number = Regex("""\{"$type":([0-9]+),.*""")
         for (case in cases) {
             val result = runCatching { Json.decodeFromString(serializer, case.text("json")) }
-            val code = number.matchEntire(case.text("json"))?.groupValues?.get(1)
             when {
-                case.text("name") == "an unknown type" || case.reads?.text("type") in missingTypes -> {
-                    assertEquals(IfKnown(null), result.getOrThrow(), case.text("name"))
-                }
-
-                case.reads != null -> {
-                    assertTrue(result.getOrThrow().value != null, case.text("name"))
-                }
-
-                // Nothing can check the rest of an item of a type that is missing.
-                code == null || code in codes -> {
-                    assertTrue(result.exceptionOrNull() is SerializationException, case.text("name"))
-                }
+                case.text("name") == "an unknown type" -> assertEquals(IfKnown(null), result.getOrThrow())
+                case.reads != null -> assertTrue(result.getOrThrow().value != null, case.text("name"))
+                else -> assertTrue(result.exceptionOrNull() is SerializationException, case.text("name"))
             }
         }
     }

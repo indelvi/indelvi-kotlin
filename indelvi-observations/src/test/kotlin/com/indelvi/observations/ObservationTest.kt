@@ -23,7 +23,7 @@ class ObservationTest {
     private fun record(
         time: Instant?,
         now: Instant = this.now,
-    ) = Observation.create(measure(MeasureType.SPEECH_CLARITY), clarity, time, now)
+    ) = Observation.create(measure(MeasureType.SPEECH_CLARITY), clarity, time = time, now = now)
 
     @Test
     fun `records an answer now`() {
@@ -75,22 +75,59 @@ class ObservationTest {
         assertEquals(now, record(time = null, now = time).time)
     }
 
+    private val values =
+        listOf(
+            Binary(true),
+            BehaviorFrequency.NEVER,
+            Count(3),
+            Amount(BigDecimal("4.5")),
+            clarity,
+            Completeness.PARTIAL,
+        )
+    private val sound = SpeechSound.fromText("t\u0361\u0283")!!
+    private val parameters =
+        listOf(null, sound, WordId(819_665_079_228), SentenceId(819_665_079_228), ChecklistItemId(819_665_079_228))
+
     @Test
-    fun `refuses a value of another type than the measure takes`() {
-        val values =
-            listOf(
-                Binary(true),
-                BehaviorFrequency.NEVER,
-                Count(3),
-                Amount(BigDecimal("4.5")),
-                clarity,
-                Completeness.PARTIAL,
-            )
-        for (type in MeasureType.entries) {
-            val accepted =
-                values.filter { runCatching { Observation.create(measure(type), it, now = now) }.isSuccess }
-            assertEquals(listOf(values[type.ordinal]), accepted)
+    fun `refuses a value or a parameter of another type than the measure takes`() {
+        val accepted =
+            MeasureType.entries.flatMap { type ->
+                values.flatMap { value ->
+                    parameters.mapNotNull { parameter ->
+                        runCatching { Observation.create(measure(type), value, parameter) }.getOrNull()
+                    }
+                }
+            }
+
+        // A count and an amount take no parameter, and each of the others takes all of them.
+        assertEquals(MeasureType.entries, accepted.map { it.type })
+        val rated = values.filter { it !is Count && it !is Amount }
+        assertEquals(
+            values.map { it to null }.toSet() + rated.flatMap { value -> parameters.map { value to it } },
+            accepted.map { it.value to it.parameter }.toSet(),
+        )
+    }
+
+    @Test
+    fun `a stored count or amount cannot have a parameter`() {
+        for (value in values) {
+            val create = { Observation(ObservationId(1), MeasureId(203_189_995_833), value, now, parameter = sound) }
+            if (value is Count || value is Amount) {
+                assertFailsWith<IllegalArgumentException> { create() }
+            } else {
+                assertEquals(sound, create().parameter)
+            }
         }
+    }
+
+    @Test
+    fun `an error says which parameter the measure needs`() {
+        val error =
+            assertFailsWith<IllegalArgumentException> {
+                Observation.create(measure(MeasureType.BINARY_WORD), Binary(true), SentenceId(819_665_079_228))
+            }
+
+        assertEquals("The parameter for this measure must be the ID of a word.", error.message)
     }
 
     @Test
@@ -110,8 +147,17 @@ class ObservationTest {
                 Observation(id, measureId, Completeness.COMPLETE, now, now),
                 Observation(id, measureId, clarity, now.minusMillis(1), now),
                 Observation(id, measureId, clarity, now, null),
+                Observation(id, measureId, clarity, now, now, WordId(819_665_079_228)),
             )
         for (other in others) assertNotEquals(observation, other)
+    }
+
+    @Test
+    fun `a word and a sentence with the same number are not equal`() {
+        val copies = parameters.map { Observation(ObservationId(1), MeasureId(203_189_995_833), clarity, now, now, it) }
+
+        assertEquals(copies.size, copies.toSet().size)
+        assertEquals(copies, copies.map { Json.decodeFromString<Observation>(Json.encodeToString(it)) })
     }
 
     @Test
@@ -147,7 +193,7 @@ class ObservationTest {
 
     @Test
     fun `an error says which property is wrong`() {
-        val json = """{"d":101,"i":1,"t":1767259815250,"r":1767259815250,"m":100000000101,"v":"1"}"""
+        val json = """{"d":112,"i":1,"t":1767259815250,"r":1767259815250,"m":100000000112,"p":819665079228,"v":"1"}"""
         val properties = Json.parseToJsonElement(json) as JsonObject
         for (name in properties.keys) {
             val wrong = JsonObject(properties + (name to JsonObject(emptyMap())))

@@ -24,7 +24,8 @@ Then add a library to the `dependencies` of a module. Gradle takes it from the c
 implementation("com.indelvi:indelvi-observations:0.1.0")
 ```
 
-All libraries share one version. If you use several, give them all the same version. Only the latest release is supported.
+All libraries share one version. If you use several, give them all the same version. Only the latest release is
+supported.
 
 ## What the libraries need
 
@@ -36,4 +37,4 @@ All libraries share one version. If you use several, give them all the same vers
 ## Contribute
 
 See the [contributor guide](CONTRIBUTING.md) and the [security policy](SECURITY.md). The code has the
-[MIT license](LICENSE).
+[MIT license](LICENSE). A library with material from someone else has a `THIRD-PARTY-NOTICES.txt` in its JAR file.

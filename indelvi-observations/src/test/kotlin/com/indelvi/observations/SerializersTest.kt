@@ -29,7 +29,7 @@ class SerializersTest {
         val values =
             listOf(
                 "-7",
-                "\"secret\"",
+                "\"Secret\"",
                 "1.5",
                 "99999999999999999999",
                 "true",
@@ -50,7 +50,7 @@ class SerializersTest {
                     }
 
                 val text = generateSequence<Throwable>(error) { it.cause }.joinToString()
-                assertTrue("private" !in text && "secret" !in text && "99999" !in text, text)
+                assertTrue("private" !in text && "Secret" !in text && "99999" !in text, text)
             }
         }
     }
@@ -61,6 +61,10 @@ class SerializersTest {
             SpeechClarity.serializer(),
             Completeness.serializer(),
             MeasureId.serializer(),
+            WordId.serializer(),
+            SentenceId.serializer(),
+            ChecklistItemId.serializer(),
+            SpeechSound.serializer(),
             ObservationId.serializer(),
             MeasureType.serializer(),
             MeasurementLevel.serializer(),

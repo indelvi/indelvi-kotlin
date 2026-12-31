@@ -8,6 +8,8 @@ import com.indelvi.observations.IfKnown
 import com.indelvi.observations.Measure
 import com.indelvi.observations.Observation
 import com.indelvi.observations.SpeechClarity
+import com.indelvi.observations.SpeechSound
+import com.indelvi.observations.WordId
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -26,10 +28,12 @@ class AppTest : Instrumentation() {
 
     private fun useObservations() {
         val measures =
-            """[{"type":3001,"id":100000003001,"uri":"https://example.org/name","level":"ordinal",""" +
-                """"name":"Says their name","statement":"How clearly they say their name."}]"""
-        val measure = Json.decodeFromString<List<Measure>>(measures).single()
-        check(Json.encodeToString(listOf(measure)) == measures)
+            listOf(3001, 3011, 3012).joinToString(",", "[", "]") {
+                """{"type":$it,"id":10000000$it,"uri":"https://example.org/$it","level":"ordinal",""" +
+                    """"name":"Speaks clearly","statement":"How clearly they speak."}"""
+            }
+        val (measure, soundMeasure, wordMeasure) = Json.decodeFromString<List<Measure>>(measures)
+        check(Json.encodeToString(listOf(measure, soundMeasure, wordMeasure)) == measures)
 
         val visit =
             Visit("Home", BehaviorFrequency.DEVELOPING, listOf(Observation.create(measure, SpeechClarity.CLEAR)))
@@ -45,6 +49,15 @@ class AppTest : Instrumentation() {
         val list = """[{"d":102},${Json.encodeToString(visit.observations.single())}]"""
         val received = Json.decodeFromString<List<IfKnown<Observation>>>(list)
         check(received.map { it.value } == listOf(null) + visit.observations)
+
+        val sound = checkNotNull(SpeechSound.fromText("c\u0327"))
+        check(sound.text == "\u00E7")
+        for ((about, parameter) in listOf(soundMeasure to sound, wordMeasure to WordId(819_665_079_228))) {
+            val observation = Observation.create(about, SpeechClarity.CLEAR, parameter)
+            check(Json.decodeFromString<Observation>(Json.encodeToString(observation)) == observation)
+        }
+        val notice = "META-INF/com.indelvi/indelvi-observations/THIRD-PARTY-NOTICES.txt"
+        check(checkNotNull(javaClass.classLoader).getResource(notice) != null) { "The app has no notice." }
     }
 }
 

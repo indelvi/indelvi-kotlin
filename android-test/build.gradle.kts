@@ -39,7 +39,8 @@ android {
         }
     }
     packaging {
-        resources.excludes += "META-INF/**"
+        // Several libraries have files with these names.
+        resources.excludes += listOf("META-INF/*", "META-INF/versions/**")
     }
     lint {
         checkReleaseBuilds = false

@@ -2,6 +2,7 @@ package com.indelvi.observations
 
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonObject
 
 /**
  * The type of value that the observations of a measure have.
@@ -44,13 +45,10 @@ internal val measureTypeNames =
     )
 
 /** Reads the type of a measure or an observation, which is a number there. */
-internal val measureTypes =
-    NumberSerializer(
-        "MeasureTypeCode",
-        "the number of a measure type that this version of the library knows",
-        { number -> MeasureType.entries.firstOrNull { it.code.toLong() == number } },
-        { it.code.toLong() },
-    )
+internal fun JsonObject.readType(property: String): MeasureType {
+    val number = read(property, "the number of a measure type") { it.wholeNumber() }
+    return MeasureType.entries.firstOrNull { it.code.toLong() == number } ?: throw UnknownTypeException(property)
+}
 
 internal val ObservationValue.type: MeasureType
     get() =

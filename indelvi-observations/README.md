@@ -19,7 +19,7 @@ A measure has a type, which says what its observations can hold:
 | `AMOUNT` | `Amount("1.5".toBigDecimal())`, for a number of units |
 
 Measures about one word, sentence, speech sound or checklist item have types of their own. The library does not have
-those yet, and refuses their JSON.
+those yet, so [read a list](#read-a-list) in a way that allows for them.
 
 ## Record an observation
 
@@ -102,6 +102,24 @@ An error from kotlinx.serialization, for the classes and lists around them, does
 val json = Json { exceptionsWithDebugInfo = false }
 ```
 
+## Read a list
+
+A service can send types that are newer than your app. One of them would stop the app from reading the rest of a list,
+so read a list of `IfKnown`:
+
+```kotlin
+val received = Json.decodeFromString<List<IfKnown<Observation>>>(json)
+
+val observations = received.mapNotNull { it.value }
+val isComplete = received.all { it.value != null }
+```
+
+- **Tell people when something is missing.** If `isComplete` is false, a total or a chart of the observations can be
+  wrong.
+- **Only an unknown type is skipped.** Anything else that is wrong with an item is still an error.
+- **Keep the original JSON** if you store what you receive. `IfKnown` does not hold the items that it skips, and throws
+  `SerializationException` if you write one.
+
 ## Differences from .NET
 
 The tests use the same examples as Indelvi's services. These cases differ:
@@ -109,6 +127,7 @@ The tests use the same examples as Indelvi's services. These cases differ:
 - The library does not check that the `uri` of a measure is a valid one. .NET does.
 - The library ignores every property that it does not know. .NET refuses one with a name that starts with `$`, or with a
   value that is not JSON, such as `01`.
+- .NET refuses a list that has an unknown type. `IfKnown` skips only that item.
 - An amount with more digits than .NET can hold is rounded to those that it can. If the rest is exactly a half, the last
   digit can differ from the one in .NET. .NET never has to round what the library writes.
 - A rating or an ID outside a measure or an observation can also be a number in quotes. kotlinx.serialization needs that

@@ -83,7 +83,7 @@ private val levels = MeasurementLevel.entries.associateBy { it.name.lowercase() 
 
 private fun readMeasure(json: JsonObject) =
     Measure(
-        type = measureTypes.read(json, "type"),
+        type = json.readType("type"),
         id = measureIds.read(json, "id"),
         uri = readText(json, "uri"),
         level = json.read("level", "the name of a measurement level") { levels[it.text()] },

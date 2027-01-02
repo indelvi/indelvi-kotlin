@@ -5,36 +5,37 @@
       "source": "axiotypic/standards",
       "tier": "shared",
       "order": 10,
-      "version": "v0.2.0",
+      "version": "v0.3.0",
       "pin": {
         "kind": "workflows"
       },
-      "agentsBlock": "213cf0e8b3c5762c49862ec876e07407b4420c7ee4bab2bf785f579b62a52ace",
+      "agentsBlock": "c73741088fc1f681b67a339ad8aa99c1bc2c14df4105b3164e2d58bb74b67858",
       "blocks": {
         ".editorconfig": "6457f4d15e982b8ee849a431d7bf95351d6348a1be7927ae766cf0bcbbfcab7f"
       },
       "files": {
-        ".agents/skills/indelvi-code-review/SKILL.md": "ad122a56149dc3fba986fae6d84e5e8e21d282ba491364cf3f4c1b914ad85517",
-        ".agents/skills/indelvi-create-issue/SKILL.md": "719bfe331bd6c94c3641de85234e6b4777e272c7f19fb4eb3ca2eb4d839a67b2",
-        ".agents/skills/indelvi-create-pr/SKILL.md": "623ae286e18d867efe076fc94575bc9e045e56d04586b4856d1ec0e3344e35bf",
-        ".agents/skills/indelvi-resolve-issue/SKILL.md": "d6ff62ed0961686b6039d8c9ce3f8acca22285a8e8dc97a9ccd3919cb149811a",
-        ".claude/skills/indelvi-code-review/SKILL.md": "ad122a56149dc3fba986fae6d84e5e8e21d282ba491364cf3f4c1b914ad85517",
-        ".claude/skills/indelvi-create-issue/SKILL.md": "719bfe331bd6c94c3641de85234e6b4777e272c7f19fb4eb3ca2eb4d839a67b2",
-        ".claude/skills/indelvi-create-pr/SKILL.md": "623ae286e18d867efe076fc94575bc9e045e56d04586b4856d1ec0e3344e35bf",
-        ".claude/skills/indelvi-resolve-issue/SKILL.md": "d6ff62ed0961686b6039d8c9ce3f8acca22285a8e8dc97a9ccd3919cb149811a",
-        ".github/ISSUE_TEMPLATE/bug.yml": "32533f76cc68d6fa1d6f3174762cd85737632d2dc88902de476fc2405b055346",
+        ".agents/skills/indelvi-code-review/SKILL.md": "a2c1c98873385615c06f62a2ccae0d00a70527ba6ee791e054e4662923e5dc1a",
+        ".agents/skills/indelvi-create-issue/SKILL.md": "fed1192cedb98a8dc4385cac3e356fa3fbb56b5a71c17fac3e77178137c7b18e",
+        ".agents/skills/indelvi-create-pr/SKILL.md": "326bacfa6e6439753ef5e5e6fd6f2014c3799e465b7c5d0bf9cdbd0f9dd33cd5",
+        ".agents/skills/indelvi-resolve-issue/SKILL.md": "ce03f036fa19b950a42bcb0dcbc30ac5b1bec89c304989ac78e00d475193902b",
+        ".claude/skills/indelvi-code-review/SKILL.md": "a2c1c98873385615c06f62a2ccae0d00a70527ba6ee791e054e4662923e5dc1a",
+        ".claude/skills/indelvi-create-issue/SKILL.md": "fed1192cedb98a8dc4385cac3e356fa3fbb56b5a71c17fac3e77178137c7b18e",
+        ".claude/skills/indelvi-create-pr/SKILL.md": "326bacfa6e6439753ef5e5e6fd6f2014c3799e465b7c5d0bf9cdbd0f9dd33cd5",
+        ".claude/skills/indelvi-resolve-issue/SKILL.md": "ce03f036fa19b950a42bcb0dcbc30ac5b1bec89c304989ac78e00d475193902b",
+        ".github/ISSUE_TEMPLATE/bug.yml": "6f1095512ada29a7e593ea6a6dfe85a3efa24b966bb9a2a5e6c8bae8ff9cf175",
         ".github/ISSUE_TEMPLATE/config.yml": "2851e1fed63c006f69f40b2c9ef0097bc15f2387781931f0acc1d4e702f1b117",
-        ".github/ISSUE_TEMPLATE/feature.yml": "12b8b64bcf02042cbdf25ef353afc32723c7295e8405a0dcce2727109083b17d",
-        ".github/ISSUE_TEMPLATE/task.yml": "1f63d8ae49b050321d15206178d349082d0c66bfea5bc41c946f8fc09b5df348",
-        ".github/pull_request_template.md": "40a1063b99c31d704268dab03ae11776427a2a8042e1c8e6bd75f8d72c433dfe",
+        ".github/ISSUE_TEMPLATE/feature.yml": "580f6f612ba8ad2f48230889a371368ce5f32db534653897f550310ba8b3e191",
+        ".github/ISSUE_TEMPLATE/task.yml": "0bbafd4ad9279376c78e7d3d8b91a1dcf32895b1e5a827c11d0d42861db6c398",
+        ".github/pull_request_template.md": "304b9b08c426d07605fe86bf2834bb1346deb986045342c18fa579f7d175775d",
+        ".github/workflows/session-links.yml": "d43de2fc1973cb3e199a0960cdf7b7be232546b760dc09a68060c86e264a3efe",
         ".markdownlint-base.yaml": "f0cb33519337956ef9e663f97adcc6a300d7dd682aaebeefad5d54c1d807c7ed",
         "build-logic/src/main/kotlin/CheckAndroidApi.kt": "00b1372e0ba09503fc6141152d99b8e7b899a6bfb99df6d1b7ea59f6fbdda6eb",
         "build-logic/src/main/kotlin/kotlin-library.gradle.kts": "8783d9ce7f4a74ecccf53097f5ba700697366cac0a0d589dad24f823c9c8eafd",
         "build-logic/src/main/kotlin/ktlint.gradle.kts": "2df98a59f5b7b5ad8bae7f82b811be2cfda2022fc6583d93ffcd305da1302c75",
         "cspell-words.yaml": "67eede907b5979ab0ca0973a774e2069ea0fc39b01a674326452c415642d8bc2",
-        "docs/agents/conventions.md": "dbc9f2671087161b3225be8f7d3e057f82e6450d67fd351db08a827048bfc5d6",
-        "docs/agents/kotlin.md": "ee2106aa3f6b2782328b9c8dc8f9f7eb3cac094e10a4c34970919b88b2f5c48f",
-        "docs/agents/triage-labels.md": "3f080c6366de27da19279ed765c3186a9f933740e0f5700ee846b807d5da9856"
+        "docs/agents/conventions.md": "5d22e96b9d5daaa69c55edb9b788b347508ba2291fd39ced4fdd74bf24e69071",
+        "docs/agents/kotlin.md": "c10624887bf580f4891851b62ac13c480ef052b32d96be1b84a16daecd138a04",
+        "docs/agents/triage-labels.md": "4f1320f0f40745dbb32d264604a0c73667284209a1422368d78e06e5f4eaab76"
       }
     }
   ]

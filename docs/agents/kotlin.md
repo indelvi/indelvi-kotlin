@@ -1,4 +1,4 @@
-<!-- Copied from axiotypic/standards standards/shared/docs/kotlin.md at v0.2.0. Change it there; the check-agent-standards action fails on local edits. If docs/agents/guides/kotlin.md exists, read it too: it adds to this guide and wins where it is more specific. -->
+<!-- Copied from axiotypic/standards standards/shared/docs/kotlin.md at v0.3.0. Change it there; the check-agent-standards action fails on local edits. If docs/agents/guides/kotlin.md exists, read it too: it adds to this guide and wins where it is more specific. -->
 
 # Kotlin repositories
 

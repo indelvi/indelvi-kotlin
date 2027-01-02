@@ -1,6 +1,6 @@
 # Agent instructions
 
-<!-- BEGIN axiotypic/standards agents:shared v0.2.0 -->
+<!-- BEGIN axiotypic/standards agents:shared v0.3.0 -->
 ## Shared conventions
 
 Edit this synced block at its [source](https://github.com/axiotypic/standards/tree/main/standards/shared).
@@ -9,6 +9,8 @@ Edit this synced block at its [source](https://github.com/axiotypic/standards/tr
 - **GitHub writing.** Before writing a commit message, issue, PR or comment, read
   [docs/agents/conventions.md](docs/agents/conventions.md). Before triaging, read
   [docs/agents/triage-labels.md](docs/agents/triage-labels.md).
+- **AI sessions.** Keep authorship credit. Before committing or posting on GitHub, remove AI
+  session links, IDs and session trailers. Check reviews, replies and quoted text too.
 - **Parallel work.** In a linked Git worktree or alongside other agents, use your own browser
   session and stop only processes you started. Change shared tools only when asked. Keep secrets
   and local settings in their original checkout.
@@ -45,6 +47,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. It has the commands and the rules
 - **Spelling:** use US English. Add a correct word to `cspell.yaml` rather than reword to avoid it.
 - **Commits and pull requests:** use Conventional Commits, `type(scope): description`, with the library as the scope.
   Open pull requests as drafts.
-- **AI authorship:** disclose it in pull requests and issues, never in files. Keep authorship credit.
-  Before committing or posting on GitHub, remove AI session links, IDs and session trailers, including
-  `Claude-Session`. Check pull requests, issues, comments, reviews, replies and quoted text.
+- **AI authorship:** disclose it in pull requests and issues, never in files. Remove any `Claude-Session` trailer.

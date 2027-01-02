@@ -3,7 +3,7 @@ name: indelvi-code-review
 description: Review a local change or a GitHub pull request in this repository, including its effect on running services, its contracts and its deployment handoff. Use when asked to review a change or a PR.
 ---
 
-<!-- Copied from axiotypic/standards standards/shared/skills/code-review/SKILL.md at v0.2.0. Change it there; the check-agent-standards action fails on local edits. -->
+<!-- Copied from axiotypic/standards standards/shared/skills/code-review/SKILL.md at v0.3.0. Change it there; the check-agent-standards action fails on local edits. -->
 
 # Review a change
 
@@ -38,5 +38,6 @@ Summarise whether the problem is verified and the approach is sound. List findin
 and distinguish required fixes, suggestions and open questions. Report repeated findings once
 and leave CI-checked formatting to CI.
 
+Check reviews, inline comments and replies for AI session links and IDs. Never quote one.
 Report to the person you are working for. Post a review or comment on GitHub only when asked, as
 "AI authorship disclosure" in `docs/agents/conventions.md` describes.

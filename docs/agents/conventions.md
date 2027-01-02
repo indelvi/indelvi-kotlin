@@ -1,4 +1,4 @@
-<!-- Copied from axiotypic/standards standards/shared/docs/conventions.md at v0.2.0. Change it there; the check-agent-standards action fails on local edits. If docs/agents/guides/conventions.md exists, read it too: it adds to this guide and wins where it is more specific. -->
+<!-- Copied from axiotypic/standards standards/shared/docs/conventions.md at v0.3.0. Change it there; the check-agent-standards action fails on local edits. If docs/agents/guides/conventions.md exists, read it too: it adds to this guide and wins where it is more specific. -->
 
 # Commits, issues and pull requests
 
@@ -90,8 +90,13 @@ tool and exact model as reported by the tool.
 > Drafted by an LLM-based AI tool (<tool> / <model>).
 ```
 
-Keep any footer or `Co-Authored-By:` trailer the tool adds. Source, configuration and
-documentation files carry no authorship comments or callouts.
+Keep the tool's authorship credit, including any `Co-Authored-By:` trailer. Source, configuration
+and documentation files carry no authorship comments or callouts.
+
+Before committing or posting, check the final text, including any footer the tool adds. Remove AI
+session links, session IDs and session trailers. This applies to commit messages, issue and PR
+titles and bodies, comments, reviews and replies. Check quotes and edits too. If you spot a link,
+identify the affected post without repeating the link. Ask the author to edit it out.
 
 ## Type, priority and relationships
 

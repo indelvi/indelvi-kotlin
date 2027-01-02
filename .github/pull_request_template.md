@@ -2,6 +2,7 @@
 
 <!--
 Title: type(scope): description, in Conventional Commits, such as fix(identity): rotate the session cookie.
+Remove AI session links, IDs and session trailers from the title, body and commits. Keep authorship credit.
 Open as a draft. Link issues in the body: Closes #N for each issue this resolves, Refs #N otherwise.
 If an AI tool drafted this, start the body with a callout naming the tool and model:
 

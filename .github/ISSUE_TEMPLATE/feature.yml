@@ -7,7 +7,8 @@ body:
     attributes:
       value: >-
         Write the title as one plain sentence that names the result wanted. Never include secrets,
-        credentials, tokens, connection strings, or tenant and object IDs; use placeholders.
+        credentials, tokens, connection strings, AI session links or IDs, or tenant and object IDs.
+        Use placeholders.
   - type: textarea
     id: summary
     attributes:

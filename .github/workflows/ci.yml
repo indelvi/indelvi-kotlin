@@ -63,7 +63,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: axiotypic/standards/actions/check-agent-standards@7ce4a3e19a25c8d7721ac9e60cdfd46629d2c89ef5ca9acba56bee1f0408d578 # v0.2.0
+      - uses: axiotypic/standards/actions/check-agent-standards@85bec1147241bc0a8c514873cb742fb6d777aae4744a37bad7e4bc3b691c1768 # v0.3.0
 
   # Runs the tests again on Android, and tries the libraries in an app that R8 has shrunk.
   android:

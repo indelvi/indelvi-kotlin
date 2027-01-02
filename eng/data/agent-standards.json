@@ -9,6 +9,7 @@
         ".editorconfig",
         ".github/ISSUE_TEMPLATE/",
         ".github/pull_request_template.md",
+        ".github/workflows/session-links.yml",
         ".markdownlint-base.yaml",
         "build-logic/src/main/kotlin/CheckAndroidApi.kt",
         "build-logic/src/main/kotlin/kotlin-library.gradle.kts",
